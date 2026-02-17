@@ -39,7 +39,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Ticket Management Test (TicketTest)
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Create, Update, Delete tickets. RBAC checks.
-- **Status:** Pending
+- **Status:** Completed (4 tests passed)
 
 ### Booking Process Test (BookingTest)
 - **Started:** 2026-02-17 15:30:00
