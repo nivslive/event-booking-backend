@@ -29,7 +29,7 @@ class UserFactory extends Factory
             'phone' => fake()->phoneNumber(),
             'role' => 'customer',
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => 'password', // password
             'remember_token' => Str::random(10),
         ];
     }

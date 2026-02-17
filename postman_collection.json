@@ -156,6 +156,24 @@
 						}
 					}
 				},
+                {
+					"name": "Show Event",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/events/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "events", "1"]
+						}
+					}
+				},
 				{
 					"name": "Create Event",
 					"request": {
@@ -185,6 +203,153 @@
 							"raw": "{{base_url}}/api/events",
 							"host": ["{{base_url}}"],
 							"path": ["api", "events"]
+						}
+					}
+				},
+                {
+					"name": "Update Event",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Updated Concert\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/events/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "events", "1"]
+						}
+					}
+				},
+                {
+					"name": "Delete Event",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/events/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "events", "1"]
+						}
+					}
+				}
+			]
+		},
+        {
+			"name": "Tickets",
+			"item": [
+				{
+					"name": "Create Ticket",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"VIP\",\n    \"price\": 100,\n    \"quantity\": 50\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/events/1/tickets",
+							"host": ["{{base_url}}"],
+							"path": ["api", "events", "1", "tickets"]
+						}
+					}
+				},
+                {
+					"name": "Update Ticket",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"price\": 120\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/tickets/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "tickets", "1"]
+						}
+					}
+				},
+                {
+					"name": "Delete Ticket",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/tickets/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "tickets", "1"]
 						}
 					}
 				}
@@ -248,7 +413,35 @@
 						}
 					}
 				},
-				{
+                {
+					"name": "Cancel Booking",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/bookings/1/cancel",
+							"host": ["{{base_url}}"],
+							"path": ["api", "bookings", "1", "cancel"]
+						}
+					}
+				}
+			]
+		},
+        {
+			"name": "Payments",
+			"item": [
+                {
 					"name": "Pay Booking",
 					"request": {
 						"method": "POST",
@@ -268,6 +461,29 @@
 							"raw": "{{base_url}}/api/bookings/1/payment",
 							"host": ["{{base_url}}"],
 							"path": ["api", "bookings", "1", "payment"]
+						}
+					}
+				},
+                {
+					"name": "Show Payment",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payments/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payments", "1"]
 						}
 					}
 				}

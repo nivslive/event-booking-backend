@@ -45,7 +45,13 @@ A robust backend system for an Event Booking platform, built with Laravel 10+. T
    touch database/database.sqlite
    php artisan migrate --seed
    ```
-   *The seeder populates the database with 2 admins, 3 organizers, 10 customers, and sample events/bookings.*
+   *The seeder populates the database with:*
+   - 2 Admins
+   - 3 Organizers
+   - 10 Customers
+   - 5 Events
+   - 15 Tickets
+   - 20 Bookings
 
 5. **Run Queue Worker** (for notifications)
    ```bash
