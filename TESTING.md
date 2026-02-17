@@ -17,7 +17,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Ticket Model Test
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Verify relationships and attributes.
-- **Status:** Pending
+- **Status:** Completed (2 tests passed)
 
 ### Booking Model Test
 - **Started:** 2026-02-17 15:30:00
