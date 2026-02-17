@@ -22,7 +22,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Booking Model Test
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Verify relationships.
-- **Status:** Pending
+- **Status:** Completed (3 tests passed)
 
 ## Feature Tests
 
