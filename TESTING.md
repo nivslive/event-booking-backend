@@ -24,21 +24,26 @@ This document tracks the execution and results of tests for the Event Booking Sy
 - **Scope:** Verify relationships.
 - **Status:** Completed (3 tests passed)
 
+### PaymentService Unit Test
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Verify payment processing logic (mock).
+- **Status:** Completed (2 tests passed)
+
 ## Feature Tests
 
 ### Authentication Test (AuthTest)
 - **Started:** 2026-02-17 15:30:00
-- **Scope:** Register, Login, Logout, Me endpoints.
+- **Scope:** Register, Login, Logout, Me endpoints. Validation.
 - **Status:** Completed (5 tests passed)
 
 ### Event Management Test (EventTest)
 - **Started:** 2026-02-17 15:30:00
-- **Scope:** Create, Read (List/Show), Update, Delete events. Validation checks.
+- **Scope:** Create, Read (List/Show), Update, Delete events. Validation checks. RBAC for events.
 - **Status:** Completed (7 tests passed)
 
-### Ticket Management Test (TicketTest)
+### Ticket Management Test (TicketFeatureTest)
 - **Started:** 2026-02-17 15:30:00
-- **Scope:** Create, Update, Delete tickets. RBAC checks.
+- **Scope:** Create, Update, Delete tickets. RBAC checks for tickets.
 - **Status:** Completed (4 tests passed)
 
 ### Booking Process Test (BookingTest)
@@ -50,3 +55,9 @@ This document tracks the execution and results of tests for the Event Booking Sy
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Payment processing, transaction handling, notifications.
 - **Status:** Completed (3 tests passed)
+
+## Summary
+- **Total Tests:** 38
+- **Total Assertions:** 86
+- **Status:** All Passed
+- **Last Run:** 2026-02-17 15:40:00
