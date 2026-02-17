@@ -29,7 +29,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Authentication Test (AuthTest)
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Register, Login, Logout, Me endpoints.
-- **Status:** Partial (Register/Login covered)
+- **Status:** Completed (5 tests passed)
 
 ### Event Management Test (EventTest)
 - **Started:** 2026-02-17 15:30:00

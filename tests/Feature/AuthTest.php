@@ -34,4 +34,42 @@ class AuthTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonStructure(['access_token']);
     }
+
+    public function test_user_can_access_me_endpoint()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->getJson('/api/me');
+
+        $response->assertStatus(200)
+            ->assertJson(['id' => $user->id, 'email' => $user->email]);
+    }
+
+    public function test_user_can_logout()
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        $response = $this->withHeader('Authorization', 'Bearer ' . $token)
+            ->postJson('/api/logout');
+
+        $response->assertStatus(200)
+            ->assertJson(['message' => 'Logged out successfully']);
+        
+        $this->assertDatabaseMissing('personal_access_tokens', [
+            'tokenable_id' => $user->id,
+        ]);
+    }
+
+    public function test_register_validation_errors()
+    {
+        $response = $this->postJson('/api/register', [
+            'name' => '',
+            'email' => 'invalid-email',
+            'password' => 'short',
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['name', 'email', 'password']);
+    }
 }
