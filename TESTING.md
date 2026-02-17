@@ -34,7 +34,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Event Management Test (EventTest)
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Create, Read (List/Show), Update, Delete events. Validation checks.
-- **Status:** Partial (Create/List covered)
+- **Status:** Completed (7 tests passed)
 
 ### Ticket Management Test (TicketTest)
 - **Started:** 2026-02-17 15:30:00
