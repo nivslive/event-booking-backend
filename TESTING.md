@@ -1,0 +1,52 @@
+# Test Log and Documentation
+
+This document tracks the execution and results of tests for the Event Booking System.
+
+## Unit Tests
+
+### User Model Test
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Verify relationships (events, bookings) and role checks.
+- **Status:** Pending
+
+### Event Model Test
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Verify scopes (filterByDate, searchByTitle) and relationships.
+- **Status:** Pending
+
+### Ticket Model Test
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Verify relationships and attributes.
+- **Status:** Pending
+
+### Booking Model Test
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Verify relationships.
+- **Status:** Pending
+
+## Feature Tests
+
+### Authentication Test (AuthTest)
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Register, Login, Logout, Me endpoints.
+- **Status:** Partial (Register/Login covered)
+
+### Event Management Test (EventTest)
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Create, Read (List/Show), Update, Delete events. Validation checks.
+- **Status:** Partial (Create/List covered)
+
+### Ticket Management Test (TicketTest)
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Create, Update, Delete tickets. RBAC checks.
+- **Status:** Pending
+
+### Booking Process Test (BookingTest)
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Booking creation, concurrency handling, cancellation.
+- **Status:** Partial (Booking creation covered)
+
+### Payment Process Test (PaymentTest)
+- **Started:** 2026-02-17 15:30:00
+- **Scope:** Payment processing, transaction handling, notifications.
+- **Status:** Partial (Success path covered)
