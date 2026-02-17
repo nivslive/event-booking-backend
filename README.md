@@ -3,6 +3,28 @@
 ## Overview
 A robust backend system for an Event Booking platform, built with Laravel 10+. This system manages users, events, tickets, bookings, and payments, featuring Role-Based Access Control (RBAC), atomic transactions, and automated testing.
 
+## Docker Support (Optional but Recommended)
+
+This project includes a `docker-compose.yml` (via Laravel Sail) for easy setup.
+
+1. **Start Containers**
+   ```bash
+   ./vendor/bin/sail up -d
+   ```
+
+2. **Run Migrations & Seed**
+   ```bash
+   ./vendor/bin/sail artisan migrate --seed
+   ```
+
+3. **Run Tests**
+   ```bash
+   ./vendor/bin/sail test
+   ```
+
+## CI/CD
+A GitHub Actions workflow is included in `.github/workflows/laravel.yml` to automatically run tests and code style checks (Pint) on every push/PR.
+
 ## Tech Stack
 - **Framework:** Laravel 12.x
 - **Language:** PHP 8.2+
