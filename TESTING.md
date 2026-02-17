@@ -44,7 +44,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### Booking Process Test (BookingTest)
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Booking creation, concurrency handling, cancellation.
-- **Status:** Partial (Booking creation covered)
+- **Status:** Completed (4 tests passed)
 
 ### Payment Process Test (PaymentTest)
 - **Started:** 2026-02-17 15:30:00

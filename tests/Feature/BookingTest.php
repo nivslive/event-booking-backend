@@ -41,4 +41,39 @@ class BookingTest extends TestCase
         $response->assertStatus(400);
         $this->assertEquals(1, $ticket->fresh()->quantity);
     }
+
+    public function test_user_can_cancel_booking()
+    {
+        $user = User::factory()->create();
+        $ticket = Ticket::factory()->create(['quantity' => 10]);
+        
+        $booking = $user->bookings()->create([
+            'ticket_id' => $ticket->id,
+            'quantity' => 2,
+            'status' => 'pending',
+        ]);
+        
+        // Decrease ticket quantity manually as it was done in controller for store
+        $ticket->decrement('quantity', 2);
+
+        $response = $this->actingAs($user)->putJson("/api/bookings/{$booking->id}/cancel");
+
+        $response->assertStatus(200);
+        $this->assertEquals('cancelled', $booking->fresh()->status);
+        $this->assertEquals(10, $ticket->fresh()->quantity);
+    }
+
+    public function test_cannot_cancel_already_cancelled_booking()
+    {
+        $user = User::factory()->create();
+        $booking = $user->bookings()->create([
+            'ticket_id' => Ticket::factory()->create()->id,
+            'quantity' => 1,
+            'status' => 'cancelled',
+        ]);
+
+        $response = $this->actingAs($user)->putJson("/api/bookings/{$booking->id}/cancel");
+
+        $response->assertStatus(400);
+    }
 }
