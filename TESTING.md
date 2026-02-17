@@ -7,7 +7,7 @@ This document tracks the execution and results of tests for the Event Booking Sy
 ### User Model Test
 - **Started:** 2026-02-17 15:30:00
 - **Scope:** Verify relationships (events, bookings) and role checks.
-- **Status:** Pending
+- **Status:** Completed (3 tests passed)
 
 ### Event Model Test
 - **Started:** 2026-02-17 15:30:00
