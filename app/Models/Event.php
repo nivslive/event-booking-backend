@@ -2,13 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\CommonQueryScopes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Traits\CommonQueryScopes;
 
 class Event extends Model
 {
-    use HasFactory, CommonQueryScopes;
+    use CommonQueryScopes, HasFactory;
 
     protected $fillable = [
         'title',

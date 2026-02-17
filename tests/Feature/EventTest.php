@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Event;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -61,7 +61,7 @@ class EventTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonFragment(['title' => 'Updated Event Title']);
-        
+
         $this->assertEquals('Updated Event Title', $event->fresh()->title);
     }
 

@@ -19,9 +19,9 @@ class PreventDoubleBookingMiddleware
         $user = $request->user();
         // The route parameter for ticket booking is usually 'id' (ticket_id) based on prompt:
         // POST /api/tickets/{id}/bookings
-        $ticketId = $request->route('id'); 
+        $ticketId = $request->route('id');
 
-        if (!$user || !$ticketId) {
+        if (! $user || ! $ticketId) {
             return $next($request);
         }
 
@@ -30,10 +30,10 @@ class PreventDoubleBookingMiddleware
         // Acquire lock for 10 seconds to prevent rapid double submission
         $lock = Cache::lock($lockKey, 10);
 
-        if (!$lock->get()) {
-             return response()->json([
-                 'message' => 'A booking is already in progress. Please wait.'
-             ], 429);
+        if (! $lock->get()) {
+            return response()->json([
+                'message' => 'A booking is already in progress. Please wait.',
+            ], 429);
         }
 
         try {

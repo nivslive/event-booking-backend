@@ -27,10 +27,10 @@ class BookingConfirmedNotification extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                    ->line('Your booking has been confirmed!')
-                    ->line("Event: {$this->booking->ticket->event->title}")
-                    ->line("Tickets: {$this->booking->quantity}")
-                    ->action('View Booking', url('/api/bookings/' . $this->booking->id))
-                    ->line('Thank you for using our application!');
+            ->line('Your booking has been confirmed!')
+            ->line("Event: {$this->booking->ticket->event->title}")
+            ->line("Tickets: {$this->booking->quantity}")
+            ->action('View Booking', url('/api/bookings/'.$this->booking->id))
+            ->line('Thank you for using our application!');
     }
 }

@@ -9,6 +9,7 @@ trait CommonQueryScopes
         if ($date) {
             return $query->whereDate('date', $date);
         }
+
         return $query;
     }
 
@@ -17,6 +18,7 @@ trait CommonQueryScopes
         if ($title) {
             return $query->where('title', 'like', "%{$title}%");
         }
+
         return $query;
     }
 }

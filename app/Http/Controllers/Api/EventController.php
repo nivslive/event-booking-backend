@@ -14,7 +14,7 @@ class EventController extends Controller
         $page = $request->get('page', 1);
         $date = $request->get('date');
         $title = $request->get('title');
-        
+
         // Cache key based on query parameters
         $cacheKey = "events_page_{$page}_date_{$date}_title_{$title}";
 
@@ -54,7 +54,7 @@ class EventController extends Controller
         $event = Event::findOrFail($id);
 
         if ($request->user()->id !== $event->created_by && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         $validated = $request->validate([
@@ -76,7 +76,7 @@ class EventController extends Controller
         $event = Event::findOrFail($id);
 
         if ($request->user()->id !== $event->created_by && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         $event->delete();
@@ -91,11 +91,11 @@ class EventController extends Controller
         if ($id) {
             Cache::forget("event_{$id}");
         }
-        
+
         // In a real application with Redis, we would use Cache Tags.
-        // Since we are using the default file driver, we will clear all cache 
+        // Since we are using the default file driver, we will clear all cache
         // to ensure the list is updated, or we rely on short TTL.
-        // For this test requirement "Limpar cache ao criar/atualizar/deletar", 
+        // For this test requirement "Limpar cache ao criar/atualizar/deletar",
         // flushing is the surest way without tags.
         Cache::flush();
     }

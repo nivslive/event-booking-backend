@@ -15,7 +15,7 @@ class TicketController extends Controller
         $event = Event::findOrFail($event_id);
 
         if ($request->user()->id !== $event->created_by && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         $validated = $request->validate([
@@ -25,11 +25,11 @@ class TicketController extends Controller
         ]);
 
         $ticket = $event->tickets()->create($validated);
-        
+
         // Clear cache for the specific event
         Cache::forget("event_{$event_id}");
-        // Also flush list cache to reflect ticket changes if needed, but per requirement "Limpar cache ao criar/atualizar/deletar eventos", 
-        // ticket changes might not strictly require flushing all event lists immediately. 
+        // Also flush list cache to reflect ticket changes if needed, but per requirement "Limpar cache ao criar/atualizar/deletar eventos",
+        // ticket changes might not strictly require flushing all event lists immediately.
         // However, since lists include tickets, let's be safe and flush.
         Cache::flush();
 
@@ -41,7 +41,7 @@ class TicketController extends Controller
         $ticket = Ticket::with('event')->findOrFail($id);
 
         if ($request->user()->id !== $ticket->event->created_by && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         $validated = $request->validate([
@@ -63,7 +63,7 @@ class TicketController extends Controller
         $ticket = Ticket::with('event')->findOrFail($id);
 
         if ($request->user()->id !== $ticket->event->created_by && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         $eventId = $ticket->event_id;

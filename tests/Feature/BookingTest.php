@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -46,13 +46,13 @@ class BookingTest extends TestCase
     {
         $user = User::factory()->create();
         $ticket = Ticket::factory()->create(['quantity' => 10]);
-        
+
         $booking = $user->bookings()->create([
             'ticket_id' => $ticket->id,
             'quantity' => 2,
             'status' => 'pending',
         ]);
-        
+
         // Decrease ticket quantity manually as it was done in controller for store
         $ticket->decrement('quantity', 2);
 

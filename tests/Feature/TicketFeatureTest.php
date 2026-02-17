@@ -25,7 +25,7 @@ class TicketFeatureTest extends TestCase
 
         $response->assertStatus(201)
             ->assertJsonFragment(['type' => 'VIP']);
-        
+
         $this->assertEquals(1, $event->tickets()->count());
     }
 
@@ -56,7 +56,7 @@ class TicketFeatureTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonFragment(['price' => 150.00]);
-        
+
         $this->assertEquals(150.00, $ticket->fresh()->price);
     }
 

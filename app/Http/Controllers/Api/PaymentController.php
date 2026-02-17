@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Payment;
-use App\Services\PaymentService;
 use App\Notifications\BookingConfirmedNotification;
+use App\Services\PaymentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -24,7 +24,7 @@ class PaymentController extends Controller
         $booking = Booking::with('ticket')->findOrFail($booking_id);
 
         if ($request->user()->id !== $booking->user_id) {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         if ($booking->status === 'confirmed') {
@@ -40,7 +40,7 @@ class PaymentController extends Controller
         // Process payment
         $result = $this->paymentService->process($amount);
 
-        if (!$result->success) {
+        if (! $result->success) {
             return response()->json(['message' => 'Payment failed.'], 400);
         }
 
@@ -65,7 +65,7 @@ class PaymentController extends Controller
         $payment = Payment::with('booking')->findOrFail($id);
 
         if ($request->user()->id !== $payment->booking->user_id && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         return response()->json($payment);

@@ -26,9 +26,9 @@ class BookingController extends Controller
         return DB::transaction(function () use ($request, $ticket_id) {
             // Lock the ticket row for update to prevent race conditions on quantity
             $ticket = Ticket::lockForUpdate()->find($ticket_id);
-            
-            if (!$ticket) {
-                 return response()->json(['message' => 'Ticket not found.'], 404);
+
+            if (! $ticket) {
+                return response()->json(['message' => 'Ticket not found.'], 404);
             }
 
             if ($ticket->quantity < $request->quantity) {
@@ -53,19 +53,19 @@ class BookingController extends Controller
         $booking = Booking::findOrFail($id);
 
         if ($request->user()->id !== $booking->user_id && $request->user()->role !== 'admin') {
-             abort(403, 'Unauthorized action.');
+            abort(403, 'Unauthorized action.');
         }
 
         if ($booking->status === 'cancelled') {
-             return response()->json(['message' => 'Booking already cancelled.'], 400);
+            return response()->json(['message' => 'Booking already cancelled.'], 400);
         }
 
         DB::transaction(function () use ($booking) {
             $booking->update(['status' => 'cancelled']);
-            
+
             // Restore ticket quantity
             $booking->ticket()->increment('quantity', $booking->quantity);
-            
+
             // Refund payment if exists
             if ($booking->payment && $booking->payment->status === 'success') {
                 $booking->payment->update(['status' => 'refunded']);

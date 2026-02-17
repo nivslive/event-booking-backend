@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Event;
-use App\Models\Ticket;
 use App\Models\Booking;
+use App\Models\Event;
 use App\Models\Payment;
+use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -48,7 +48,7 @@ class DatabaseSeeder extends Seeder
                 'amount' => $booking->ticket->price * $booking->quantity,
                 'status' => 'success',
             ]);
-            
+
             // Decrease ticket quantity
             $booking->ticket->decrement('quantity', $booking->quantity);
         }
