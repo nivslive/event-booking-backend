@@ -1,59 +1,103 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Event Booking System (Backend)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Overview
+A robust backend system for an Event Booking platform, built with Laravel 10+. This system manages users, events, tickets, bookings, and payments, featuring Role-Based Access Control (RBAC), atomic transactions, and automated testing.
 
-## About Laravel
+## Tech Stack
+- **Framework:** Laravel 12.x
+- **Language:** PHP 8.2+
+- **Database:** SQLite (default) / MySQL
+- **Authentication:** Laravel Sanctum
+- **Architecture:** Clean Architecture principles, SOLID
+- **Testing:** PHPUnit (Feature & Unit tests)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
+- **Authentication:** Register, Login, Logout, Me (Sanctum)
+- **RBAC:** Roles for Admin, Organizer, Customer
+- **Events:** Create, List (Cache + Filters), Update, Delete
+- **Tickets:** Manage tickets per event
+- **Bookings:** Prevent double booking (Atomic Locks + DB Transactions), Cancel
+- **Payments:** Mock payment service, Transaction handling
+- **Notifications:** Queued notifications for confirmed bookings
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Setup Instructions
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd test-developer-lavarel
+   ```
 
-## Learning Laravel
+2. **Install Dependencies**
+   ```bash
+   composer install
+   ```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+3. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+4. **Database & Migrations**
+   Ensure your database configuration in `.env` is correct. For SQLite (default):
+   ```bash
+   touch database/database.sqlite
+   php artisan migrate --seed
+   ```
+   *The seeder populates the database with 2 admins, 3 organizers, 10 customers, and sample events/bookings.*
 
-## Laravel Sponsors
+5. **Run Queue Worker** (for notifications)
+   ```bash
+   php artisan queue:work
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+6. **Serve the Application**
+   ```bash
+   php artisan serve
+   ```
 
-### Premium Partners
+## Running Tests
+Run the full test suite (Feature and Unit tests):
+```bash
+php artisan test
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## API Endpoints
 
-## Contributing
+### Auth
+- `POST /api/register`
+- `POST /api/login`
+- `POST /api/logout` (Auth)
+- `GET /api/me` (Auth)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Events
+- `GET /api/events` (Filter by `date`, `title`)
+- `GET /api/events/{id}`
+- `POST /api/events` (Auth: Organizer/Admin)
+- `PUT /api/events/{id}` (Auth: Organizer/Admin)
+- `DELETE /api/events/{id}` (Auth: Organizer/Admin)
 
-## Code of Conduct
+### Tickets
+- `POST /api/events/{event_id}/tickets` (Auth: Organizer/Admin)
+- `PUT /api/tickets/{id}` (Auth: Organizer/Admin)
+- `DELETE /api/tickets/{id}` (Auth: Organizer/Admin)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Bookings
+- `POST /api/tickets/{id}/bookings` (Auth)
+- `GET /api/bookings` (Auth)
+- `PUT /api/bookings/{id}/cancel` (Auth)
 
-## Security Vulnerabilities
+### Payments
+- `POST /api/bookings/{id}/payment` (Auth)
+- `GET /api/payments/{id}` (Auth)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Architecture Decisions
+- **Middleware:** `RoleMiddleware` for RBAC, `PreventDoubleBookingMiddleware` for concurrency control.
+- **Traits:** `CommonQueryScopes` for reusable query logic.
+- **Services:** `PaymentService` isolated for payment logic (mocked).
+- **Concurrency:** Uses `Cache::lock` and DB `lockForUpdate` to prevent race conditions during booking.
+- **Caching:** Event listing is cached with 60s TTL; cleared on modifications.
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Postman Collection
+Import `postman_collection.json` into Postman to test the API endpoints.
